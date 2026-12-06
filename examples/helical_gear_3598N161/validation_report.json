@@ -1,0 +1,32 @@
+{
+  "part_number": "3598N161",
+  "hand": "RH",
+  "helix_angle_deg": 21.5,
+  "helical_lead_mm": 159.508,
+  "face_twist_deg": 18.0555,
+  "is_valid": true,
+  "num_solids": 1,
+  "volume_mm3": 4216.72,
+  "estimated_mass_g": 33.1,
+  "bbox_x_mm": 18.0,
+  "bbox_y_mm": 22.0,
+  "bbox_z_mm": 22.0,
+  "circumscribed_od_mm": 22.0,
+  "target_overall_width_mm": 18.0,
+  "target_od_mm": 22.0,
+  "width_ok": true,
+  "od_ok": true,
+  "single_solid_ok": true,
+  "all_passed": true,
+  "exports": {
+    "fcstd": "examples/helical_gear_3598N161/HelicalGear_3598N161.FCStd",
+    "step": "examples/helical_gear_3598N161/HelicalGear_3598N161.step",
+    "stl": "examples/helical_gear_3598N161/HelicalGear_3598N161.stl",
+    "screenshots": [
+      "examples/helical_gear_3598N161/HelicalGear_3598N161_iso.png",
+      "examples/helical_gear_3598N161/HelicalGear_3598N161_front_gear.png",
+      "examples/helical_gear_3598N161/HelicalGear_3598N161_back_hub.png",
+      "examples/helical_gear_3598N161/HelicalGear_3598N161_top_helix.png"
+    ]
+  }
+}

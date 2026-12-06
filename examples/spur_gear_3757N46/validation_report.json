@@ -1,0 +1,28 @@
+{
+  "part_number": "3757N46",
+  "is_valid": true,
+  "num_solids": 1,
+  "volume_mm3": 7582.43,
+  "estimated_mass_g": 60.58,
+  "bbox_x_mm": 16.0,
+  "bbox_y_mm": 36.9888,
+  "bbox_z_mm": 36.955,
+  "circumscribed_od_mm": 37.0,
+  "target_overall_width_mm": 16.0,
+  "target_od_mm": 37.0,
+  "width_ok": true,
+  "od_ok": true,
+  "single_solid_ok": true,
+  "all_passed": true,
+  "exports": {
+    "fcstd": "examples/spur_gear_3757N46/SpurGear_3757N46.FCStd",
+    "step": "examples/spur_gear_3757N46/SpurGear_3757N46.step",
+    "stl": "examples/spur_gear_3757N46/SpurGear_3757N46.stl",
+    "screenshots": [
+      "examples/spur_gear_3757N46/SpurGear_3757N46_iso.png",
+      "examples/spur_gear_3757N46/SpurGear_3757N46_front_gear.png",
+      "examples/spur_gear_3757N46/SpurGear_3757N46_back_hub.png",
+      "examples/spur_gear_3757N46/SpurGear_3757N46_top_clamp.png"
+    ]
+  }
+}

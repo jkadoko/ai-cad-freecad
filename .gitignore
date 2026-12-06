@@ -1,0 +1,76 @@
+# --- Project Initializer & Public Repo Safety Block ---
+# Data Files (keep folder structure; raw reference/scraped data stays local)
+data/*
+!data/.keep
+*.csv
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account.json
+
+# FreeCAD Backups & Temporary Artifacts
+*.FCBak
+*.fcbak
+*.FCStd1
+*.lock
+
+# Local Outputs, Logs & Databases
+output/
+logs/
+*.log
+tool-results/
+tests-local/
+docs-local/
+*.db
+*.sqlite
+*.sqlite3
+chroma/
+chromadb/
+faiss_index/
+
+# Executables
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.manifest
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+ENV/
+build/
+dist/
+*.spec
+
+# Node/JS
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS Generated
+.DS_Store
+Thumbs.db
+Desktop.ini
+# ------------------------------------------------------
