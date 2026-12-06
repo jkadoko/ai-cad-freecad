@@ -9,35 +9,37 @@ Both McMaster-Carr metric gear benchmarks (`Country of Origin: Japan`) correspon
 | **Sample 1** | `3757N46` | **KHK `SUSF1-35`** | Metric 20° Spur Gear with **F-Loc** Keyless Clamping Hub ($m=1, z=35$) | JIS N8, SUS303 Stainless Steel |
 | **Sample 2** | `3598N161` | **KHK `KHG1-20R`** | High-Power Ground Helical Gear, Right-Hand $21^\circ30'$ ($m_t=1, z=20$) | JIS N6, SCM440 (AISI 4140), 50–60 HRC |
 
-| Spur Gear `3757N46` (`SUSF1-35`) — Isometric | Spur Gear `3757N46` — Top Clamping View |
-|---|---|
-| ![SpurGear_3757N46 Isometric](assets/SpurGear_3757N46_iso.png) | ![SpurGear_3757N46 Top Clamp](assets/SpurGear_3757N46_top_clamp.png) |
+### Visual Comparison: `v1` (Prompt-Faithful) vs. `v2` (OEM F-Loc Physical)
 
-| Helical Gear `3598N161` (`KHG1-20R`) — Isometric | Helical Gear `3598N161` — Top 21.5° RH Helix View |
+| `v1` Prompt Baseline (`PROMPT2.md`) — Top View | `v2` OEM F-Loc (`SUSF1-35`) — Top View |
 |---|---|
-| ![HelicalGear_3598N161 Isometric](assets/HelicalGear_3598N161_iso.png) | ![HelicalGear_3598N161 Top Helix](assets/HelicalGear_3598N161_top_helix.png) |
+| ![SpurGear_3757N46 v1 Top Clamp](assets/SpurGear_3757N46_top_clamp.png) | ![SpurGear_3757N46 v2 F-Loc Top Clamp](assets/SpurGear_3757N46_v2_FLoc_top_clamp.png) |
+
+| `v2` OEM F-Loc (`SUSF1-35`) — Isometric | Helical Gear `3598N161` (`KHG1-20R`) — Isometric |
+|---|---|
+| ![SpurGear_3757N46 v2 F-Loc Isometric](assets/SpurGear_3757N46_v2_FLoc_iso.png) | ![HelicalGear_3598N161 Isometric](assets/HelicalGear_3598N161_iso.png) |
 
 ---
 
 ## 2. Quantitative & Geometric Accuracy Audit
 
-### 2.1 Sample 1: `3757N46` / KHK `SUSF1-35` ([scripts/build_spur_gear_3757N46.py](../scripts/build_spur_gear_3757N46.py))
+### 2.1 Sample 1: `3757N46` / KHK `SUSF1-35` (`v1` vs. `v2` Refinement)
+- **`v1` Prompt Baseline:** [scripts/build_spur_gear_3757N46.py](../scripts/build_spur_gear_3757N46.py)
+- **`v2` OEM F-Loc Refinement:** [scripts/build_spur_gear_3757N46_v2_floc.py](../scripts/build_spur_gear_3757N46_v2_floc.py)
 
-| Specification | OEM / McMaster Ground Truth | FreeCAD Model (`v1` Prompt Baseline) | Error / Status |
+| Specification | OEM / McMaster Ground Truth | `v1` (Prompt-Faithful) | `v2` (OEM F-Loc Physical) |
 |---|---|---|---|
-| **Topological Validity** | Single manifold solid (gear body) | `isValid = True`, `Solids = 1` | Exact Pass |
-| **Pitch Diameter ($d$)** | `35.00 mm` ($m=1, z=35$) | `35.00 mm` | `0.00%` |
-| **Outside Diameter ($d_a$)** | `37.00 mm` | `37.0000 mm` (circumscribed) | `0.00%` *(Cartesian bbox: `36.99 × 36.96 mm` due to odd $z=35$)* |
-| **Root Diameter ($d_f$)** | `32.50 mm` ($h = 2.25\text{ mm}$) | `32.50 mm` (`dedCoeff = 1.25`) | `0.00%` |
-| **Overall Width ($L$)** | `16.00 mm` (`6 mm` face + `10 mm` hub) | `16.0000 mm` | `0.00%` |
-| **Hub OD / Bore Dia** | `19.00 mm` / `8.00 mm` (H7) | `19.00 mm` / `8.00 mm` | `0.00%` |
-| **Physical Mass** | **`60.3 g`** (`0.0603 kg` KHK catalog) | **`60.58 g`** (`7582.43 mm³` @ `7.99 g/cm³`) | **`+0.46%` (`+0.28 g`)** |
+| **Topological Validity** | Single manifold solid | `isValid = True`, `Solids = 1` | `isValid = True`, `Solids = 1` |
+| **Circumscribed OD / Pitch Dia** | `37.00 mm` / `35.00 mm` | `37.0000 mm` / `35.00 mm` | `37.0000 mm` / `35.00 mm` |
+| **Overall Width / Hub OD / Bore** | `16.00 mm` / `19.00 mm` / `8.00 mm` | `16.0000 mm` / `19.00 mm` / `8.00 mm` | `16.0000 mm` / `19.00 mm` / `8.00 mm` |
+| **Circumferential Flexure Slot** | Yes (separates C-clamp collar from web) | Omitted in prompt | **`1.0 mm` transverse relief kerf** (`4.0 mm` C-bridge) |
+| **M3 Screw Seat & Position** | Sub-flush SHCS counterbore (`K=6.0, J=4.5`) | Simple `Ø 3.4 mm` clearance (`y=6.5, x=11.0`) | **`Ø 6.0 mm` flat counterbore** (`y=6.0, x=11.5`) |
+| **Bare Gear Body Mass** | ~`59.0 g` (excl. ~`1.25 g` M3×12 SHCS) | `60.58 g` | **`58.75 g`** |
+| **Total Mass w/ Included M3 Screw** | **`60.3 g`** (`0.0603 kg` KHK catalog) | `61.83 g` (`+2.54%`) | **`60.00 g` (`-0.50%`)** |
 
-> [!WARNING]
-> **Critical Finding — "Prompt Fidelity" vs. "Physical Clamping Mechanics" on `3757N46`:**
-> While `v1` achieved **100% fidelity to the input text prompt** and matched catalog mass within `0.46%`, auditing against KHK's actual **F-Loc (`SUSF1-35`)** drawing (`K = 6.0 mm` screw radial offset, `J = 4.5 mm` axial offset from hub end) reveals two functional omissions in the prompt itself:
-> 1. **Missing Circumferential Flexure Relief Slot:** Cutting only an axial radial slit (`10 mm` deep) leaves both hub jaws rigidly attached to the `6 mm` solid gear web at $x = 6\text{ mm}$, preventing uniform shaft clamping. KHK's F-Loc hub adds a **`~1.0 mm` transverse circumferential relief slot** right behind the gear face ($x = 6..7\text{ mm}$), leaving a `9.0 mm` compliant C-clamp collar centered on $J = 4.5\text{ mm}$ from the hub face!
-> 2. **Missing M3 Socket Head Cap Screw (SHCS) Counterbore:** Rather than a simple `Ø 3.4 mm` clearance hole exiting a curved cylinder, `SUSF1-35` machines a **`Ø 6.0 mm` flat-bottomed counterbore** at $K = 6.0\text{ mm}$ radial offset so the M3 cap screw head (`Ø 5.5 mm × 3.0 mm`) seats flat and sub-flush inside the `Ø 19.0 mm` hub swing envelope.
+> [!IMPORTANT]
+> **Mass & Mechanics Insight (`v1` vs. `v2`):**
+> KHK ships `SUSF1-35` with its stainless steel M3 socket head cap screw installed (`~1.25 g`). Adding the `1.0 mm` circumferential flexure relief kerf and `Ø 6.0 mm` SHCS counterbore in `v2` removed `1.83 g` of un-machined hub steel (`60.58 g -> 58.75 g`), bringing total assembly mass (`58.75 g + 1.25 g = 60.00 g`) within **`0.30 g` (`0.5%`)** of KHK's `60.3 g` factory specification while making the clamping collar genuinely compliant.
 
 ---
 
@@ -60,7 +62,7 @@ Both McMaster-Carr metric gear benchmarks (`Country of Origin: Japan`) correspon
 1. **Two-Tier Accuracy (*Prompt Fidelity* vs. *Physical/Functional Fidelity*):** Engineer-written prompts frequently omit compliant reliefs (F-Loc undercut) and fastener seats (SHCS counterbore). Pairing text parsing with **multimodal VLM comparison against catalog photos** catches omitted functional features.
 2. **Auto-Detect Transverse vs. Normal Helical Gear Conventions:** Test $d \stackrel{?}{=} m \cdot z$ (Transverse/Radial system, e.g., KHK `KHG`) vs. $d \stackrel{?}{=} \frac{m \cdot z}{\cos\beta}$ (Normal system) during prompt ingestion (`FR-001`) to avoid `7–15%` pitch-diameter errors.
 3. **Circumscribed Radial OD Over Cartesian Bounding Boxes for Odd-Tooth Gears:** Odd tooth counts ($z=35$) place a tooth space opposite every tooth tip, shrinking `BoundBox.YLength` and `ZLength` below true OD. Always validate $2 \max_i \sqrt{y_i^2 + z_i^2}$.
-4. **Catalog Mass as a Holistic Ground-Truth Checksum:** Comparing $\rho \cdot V_{\text{B-Rep}}$ against published catalog mass (`60.58 g` vs `60.3 g`; `33.10 g` vs `34 g`) independently verifies internal bores, pockets, face widths, and tooth depths.
-5. **Machining-Order Booleans (`Pass@1` Reliability):** Embedding rim/bore chamfers in the 2D base revolve profile before cutting teeth—and padding boolean cutters by `±0.2 mm` into open air (`r_root = 8.75 mm > r_hub = 8.50 mm`)—eliminates OpenCascade edge-chamfer and coplanar-face failures.
-6. **Cylindrical Wall-Thickness Inequalities on Cross-Drilled Hubs:** Enforce $y_{\text{screw}} - r_{\text{hole}} > r_{\text{bore}} + t_{\text{min}}$ and $\sqrt{(y_{\text{screw}} + r_{\text{hole}})^2 + z^2} < r_{\text{hub}} - t_{\text{min}}$ (and check counterbore seat clearance above the bore) before boolean drilling.
+4. **Catalog Mass (Including Sub-Hardware) as a Ground-Truth Checksum:** Comparing $\rho \cdot V_{\text{B-Rep}} + m_{\text{fasteners}}$ against published catalog mass (`60.00 g` vs `60.3 g` on `v2`; `33.10 g` vs `34 g` on Sample 2) independently verifies internal bores, counterbores, reliefs, face widths, and tooth depths.
+5. **Machining-Order Booleans (`Pass@1` Reliability):** Embedding rim/bore chamfers in the 2D base revolve profile before cutting teeth—and offsetting saw-cut reliefs (`0.5 mm` off the gear web) and boolean tooth cutters (`±0.2 mm` into open air)—achieved **Pass@1 across all 3 runs (0 retries)**.
+6. **Cylindrical Wall-Thickness Inequalities on Cross-Drilled Hubs:** Enforce $y_{\text{screw}} - r_{\text{hole}} > r_{\text{bore}} + t_{\text{min}}$, $\sqrt{y_{\min}^2 + z_{\text{seat}}^2} > r_{\text{bore}} + t_{\text{min}}$, and $\sqrt{(y_{\text{screw}} + r_{\text{tap}})^2 + z_{\text{bottom}}^2} < r_{\text{hub}} - t_{\text{min}}$ before boolean drilling.
 7. **Programmatic + Orthographic Handedness Verification:** Because `LH` and `RH` helical gears share identical scalar mass, volume, and bounding boxes, combine explicit $\text{sign}(d\theta/dx)$ checks with orthographic top-view inspection (`/` tooth lean when axis is vertical).
